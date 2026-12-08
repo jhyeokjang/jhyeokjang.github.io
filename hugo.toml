@@ -1,12 +1,12 @@
 baseURL = "https://example.dev/"   # 도메인 연결 후 실제 주소로 바꾸기
-title = "My Blog"
+title = "Jaehyeok Jang - Personal Blog"
 timeZone = "Asia/Seoul"
 enableRobotsTXT = true
 disableKinds = ["taxonomy", "term"]    # 태그 기능은 일단 끔 (필요해지면 지우기)
 
 [params]
-author = "Your Name"
-description = "에세이와 개발하며 배운 것들"
+author = "Jaehyeok Jang"
+description = "생각 정리"
 lang = "ko"
 
 # 상단 메뉴: "Home - Posts - About - RSS" 한 줄로 표시됨

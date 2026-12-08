@@ -2,8 +2,9 @@
 <article>
 <h2>{{ .Title }}</h2>
 {{- if eq .Section "posts" }}
-<p><small>{{ .Date.Format "2006-01-02" }}
-{{- if ne (.Lastmod.Format "2006-01-02") (.Date.Format "2006-01-02") }} (updated {{ .Lastmod.Format "2006-01-02" }}){{ end }}</small></p>
+<p><small>{{ .Date.Format "02 Jan 2006" }}
+{{- if ne (.Lastmod.Format "2006-01-02") (.Date.Format "2006-01-02") }} (updated {{ .Lastmod.Format "02 Jan 2006" }}){{ end }}
+{{- with .Params.category }} · {{ . }}{{ end }}</small></p>
 {{- end }}
 {{ .Content }}
 </article>

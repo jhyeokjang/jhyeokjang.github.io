@@ -35,9 +35,16 @@ hugo server
 
 **새 글 쓰기**
 ```bash
-hugo new content posts/my-first-post.md
+hugo new content posts/my-first-post/index.md
 ```
 만들어진 파일에서 `draft = true`를 `false`로 바꿔야 실제 사이트에 올라감.
+
+글마다 폴더 하나(page bundle). 이미지는 같은 폴더에 넣고 파일 이름만 쓰면 됨.
+```
+content/posts/my-first-post/
+├── index.md
+└── cat.png      ← 글에서 ![설명](cat.png)
+```
 
 ---
 

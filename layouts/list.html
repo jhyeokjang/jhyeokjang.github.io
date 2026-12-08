@@ -2,11 +2,25 @@
 <h2>{{ .Title }}</h2>
 {{ .Content }}
 
-{{- range .Pages.GroupByDate "2006" }}
+{{- /* 글 머리말의 category 값으로 묶어서 표시 */}}
+{{- range .Pages.GroupByParam "category" }}
+{{- if .Key }}
 <h3>{{ .Key }}</h3>
 <ul>
 {{- range .Pages }}
-<li>{{ .Date.Format "01-02" }} - <a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+<li><a href="{{ .RelPermalink }}">{{ .Title }}</a> - {{ .Date.Format "02 Jan 2006" }}</li>
+{{- end }}
+</ul>
+{{- end }}
+{{- end }}
+
+{{- /* category가 없거나 비어 있는 글 */}}
+{{- $etc := union (where .Pages "Params.category" "==" nil) (where .Pages "Params.category" "==" "") }}
+{{- with $etc.ByDate.Reverse }}
+<h3>기타</h3>
+<ul>
+{{- range . }}
+<li><a href="{{ .RelPermalink }}">{{ .Title }}</a> - {{ .Date.Format "02 Jan 2006" }}</li>
 {{- end }}
 </ul>
 {{- end }}
