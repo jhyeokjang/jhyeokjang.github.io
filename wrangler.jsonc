@@ -1,0 +1,12 @@
+{
+  // Cloudflare Workers 프로젝트 이름 (대시보드에서 정한 이름과 같게)
+  "name": "my-blog",
+  "compatibility_date": "2026-12-08",
+  "build": {
+    "command": "chmod a+x build.sh && ./build.sh"
+  },
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "404-page"
+  }
+}

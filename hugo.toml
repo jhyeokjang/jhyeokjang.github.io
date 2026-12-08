@@ -1,0 +1,40 @@
+baseURL = "https://example.dev/"   # 도메인 연결 후 실제 주소로 바꾸기
+title = "My Blog"
+timeZone = "Asia/Seoul"
+enableRobotsTXT = true
+disableKinds = ["taxonomy", "term"]    # 태그 기능은 일단 끔 (필요해지면 지우기)
+
+[params]
+author = "Your Name"
+description = "에세이와 개발하며 배운 것들"
+lang = "ko"
+
+# 상단 메뉴: "Home - Posts - About - RSS" 한 줄로 표시됨
+[[menus.main]]
+name = "Home"
+url = "/"
+weight = 1
+[[menus.main]]
+name = "Posts"
+url = "/posts/"
+weight = 2
+[[menus.main]]
+name = "About"
+url = "/about/"
+weight = 3
+[[menus.main]]
+name = "RSS"
+url = "/index.xml"
+weight = 4
+
+# 수식: $...$, \(...\) 는 인라인 / $$...$$, \[...\] 는 블록
+# 빌드할 때 MathML로 변환되므로 브라우저에서 JS·CSS 없이 표시됨
+[markup.goldmark.extensions.passthrough]
+enable = true
+[markup.goldmark.extensions.passthrough.delimiters]
+block = [['\[', '\]'], ['$$', '$$']]
+inline = [['\(', '\)'], ['$', '$']]
+
+# 코드 블록 색상(인라인 스타일) 끄기 -> 그냥 <pre><code>로 출력
+[markup.highlight]
+codeFences = false

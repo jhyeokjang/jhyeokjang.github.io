@@ -1,0 +1,13 @@
+{{ define "main" }}
+{{ .Content }}
+
+<h2>Recent posts</h2>
+<ul>
+{{- range first 10 (where site.RegularPages "Section" "posts") }}
+<li>{{ .Date.Format "2006-01-02" }} - <a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+{{- else }}
+<li>아직 글이 없음</li>
+{{- end }}
+</ul>
+<p><a href="{{ "posts/" | relURL }}">All posts</a></p>
+{{ end }}

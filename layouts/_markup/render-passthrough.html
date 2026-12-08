@@ -1,0 +1,9 @@
+{{- /* $...$ / $$...$$ 수식을 빌드 시점에 MathML로 변환 (브라우저에 JS 불필요) */ -}}
+{{- $opts := dict "output" "mathml" "displayMode" (eq .Type "block") }}
+{{- with try (transform.ToMath .Inner $opts) }}
+  {{- with .Err }}
+    {{- errorf "수식 렌더링 실패: %s (%s)" . $.Position }}
+  {{- else }}
+    {{- .Value }}
+  {{- end }}
+{{- end -}}

@@ -1,0 +1,13 @@
+{{ define "main" }}
+<h2>{{ .Title }}</h2>
+{{ .Content }}
+
+{{- range .Pages.GroupByDate "2006" }}
+<h3>{{ .Key }}</h3>
+<ul>
+{{- range .Pages }}
+<li>{{ .Date.Format "01-02" }} - <a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+{{- end }}
+</ul>
+{{- end }}
+{{ end }}

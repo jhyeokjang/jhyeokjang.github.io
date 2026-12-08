@@ -1,0 +1,8 @@
+<header>
+<h1>{{ site.Title }}</h1>
+<hr>
+<nav>
+{{- range $i, $m := site.Menus.main }}{{ if $i }} - {{ end }}<a href="{{ $m.URL | relURL }}">{{ $m.Name }}</a>{{ end }}
+</nav>
+<hr>
+</header>
