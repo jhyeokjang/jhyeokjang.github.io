@@ -1,5 +1,7 @@
 baseURL = "https://example.dev/"   # 도메인 연결 후 실제 주소로 바꾸기
 title = "Jaehyeok Jang - Personal Blog"
+theme = "hugo-xmin"                # themes/hugo-xmin
+locale = "ko-kr"
 timeZone = "Asia/Seoul"
 enableRobotsTXT = true
 disableKinds = ["taxonomy", "term"]    # 태그 기능은 일단 끔 (필요해지면 지우기)
@@ -7,9 +9,10 @@ disableKinds = ["taxonomy", "term"]    # 태그 기능은 일단 끔 (필요해�
 [params]
 author = "Jaehyeok Jang"
 description = "생각 정리"
-lang = "ko"
+# 푸터 문구 (마크다운 가능, {Year}는 올해 연도로 바뀜)
+footer = "&copy; {Year} Jaehyeok Jang | [RSS](/index.xml) | Built with [Hugo](https://gohugo.io/) & [XMin](https://github.com/yihui/hugo-xmin)"
 
-# 상단 메뉴: "Home - Posts - About - RSS" 한 줄로 표시됨
+# 상단 메뉴
 [[menus.main]]
 name = "Home"
 url = "/"

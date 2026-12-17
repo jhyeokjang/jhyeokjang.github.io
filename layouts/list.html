@@ -1,15 +1,30 @@
-{{ define "main" }}
-<h2>{{ .Title }}</h2>
+{{- /* xmin 테마의 list.html을 덮어씀: Posts 페이지는 category별로 묶어서 표시 */ -}}
+{{ partial "header.html" . }}
+
+{{ if not .IsHome }}
+<h1>{{ .Title | markdownify }}</h1>
+{{ end }}
+
 {{ .Content }}
 
+{{- if .IsHome }}
+{{- /* 메인 페이지: 최근 글 10개 */}}
+<ul>
+  {{- range first 10 (where site.RegularPages "Section" "posts") }}
+  {{ partial "post-item.html" . }}
+  {{- end }}
+</ul>
+<p><a href="{{ "posts/" | relURL }}">전체 글 보기 &rarr;</a></p>
+
+{{- else }}
 {{- /* 글 머리말의 category 값으로 묶어서 표시 */}}
 {{- range .Pages.GroupByParam "category" }}
 {{- if .Key }}
-<h3>{{ .Key }}</h3>
+<h2>{{ .Key }}</h2>
 <ul>
-{{- range .Pages }}
-<li><a href="{{ .RelPermalink }}">{{ .Title }}</a> - {{ .Date.Format "02 Jan 2006" }}</li>
-{{- end }}
+  {{- range .Pages }}
+  {{ partial "post-item.html" . }}
+  {{- end }}
 </ul>
 {{- end }}
 {{- end }}
@@ -17,11 +32,13 @@
 {{- /* category가 없거나 비어 있는 글 */}}
 {{- $etc := union (where .Pages "Params.category" "==" nil) (where .Pages "Params.category" "==" "") }}
 {{- with $etc.ByDate.Reverse }}
-<h3>기타</h3>
+<h2>기타</h2>
 <ul>
-{{- range . }}
-<li><a href="{{ .RelPermalink }}">{{ .Title }}</a> - {{ .Date.Format "02 Jan 2006" }}</li>
-{{- end }}
+  {{- range . }}
+  {{ partial "post-item.html" . }}
+  {{- end }}
 </ul>
 {{- end }}
-{{ end }}
+{{- end }}
+
+{{ partial "footer.html" . }}

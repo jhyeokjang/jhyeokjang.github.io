@@ -1,0 +1,28 @@
+/* xmin 테마 위에 덧붙이는 스타일 */
+
+/* 코드 블록: 복사 버튼 위치 기준 */
+pre {
+  position: relative;
+}
+
+/* 코드 블록 오른쪽 위 복사 버튼 */
+.copy-button {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  font-size: 12px;
+  padding: 2px 8px;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  cursor: pointer;
+  opacity: 0;            /* 평소엔 숨김 */
+  transition: opacity 0.15s;
+}
+pre:hover .copy-button,
+.copy-button:focus {
+  opacity: 1;            /* 박스에 마우스 올리면 표시 */
+}
+@media (hover: none) {
+  .copy-button { opacity: 1; }   /* 모바일은 항상 표시 */
+}

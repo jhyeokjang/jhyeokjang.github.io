@@ -1,19 +1,23 @@
 # My Blog
 
-Hugo + Cloudflare(도메인·호스팅) 기반 No-CSS 블로그.
-테마 없이 직접 만든 레이아웃이고, 브라우저 기본 스타일만 씀.
+Hugo + Cloudflare(도메인·호스팅) 기반 미니멀 블로그.
+테마는 [hugo-xmin](https://github.com/yihui/hugo-xmin) (`themes/hugo-xmin`에 파일째 복사해 둠, submodule 아님).
 
 ```
-hugo.toml                      사이트 설정 (제목, 메뉴, 수식 설정)
-layouts/baseof.html            모든 페이지 공통 틀
-layouts/home.html              메인 페이지 (소개 + 최근 글 10개)
-layouts/list.html              글 목록 (연도별)
-layouts/single.html            글 본문
-layouts/_partials/             헤더(제목 + 메뉴), 푸터
+hugo.toml                      사이트 설정 (제목, 메뉴, 푸터, 수식 설정)
+themes/hugo-xmin/              테마 원본 (직접 고치지 말고 아래 layouts/로 덮어쓰기)
+layouts/list.html              글 목록 (메인: 최근 10개 / Posts: category별 묶음)
+layouts/_partials/post-item.html     글 목록 한 줄 (날짜 + 제목)
+layouts/_partials/head_custom.html   <head>에 추가: custom.css, description, RSS 링크
+layouts/_partials/foot_custom.html   푸터에 추가: 코드 복사 버튼 스크립트
 layouts/_markup/render-passthrough.html   수식 -> MathML 변환
+static/css/custom.css          테마 위에 덧붙이는 스타일 (복사 버튼)
+static/copy.js                 코드 블록 복사 버튼
 content/                       글은 여기에 마크다운으로
 build.sh, wrangler.jsonc       Cloudflare 배포용
 ```
+
+테마 파일을 바꾸고 싶으면 `themes/hugo-xmin/layouts/`의 같은 경로로 `layouts/`에 파일을 만들면 그게 우선 적용됨.
 
 Hugo 0.146 이상 필요 (새 템플릿 구조, `try` 함수 사용).
 

@@ -1,0 +1,6 @@
+{{- /* xmin 테마의 <head> 끝에 끼워 넣는 부분 */}}
+<link rel="stylesheet" href="{{ "css/custom.css" | relURL }}">
+<meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}">
+{{- with site.Home.OutputFormats.Get "rss" }}
+<link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ site.Title }}">
+{{- end }}
