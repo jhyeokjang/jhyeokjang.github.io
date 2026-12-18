@@ -1,5 +1,5 @@
 +++
-title = 'Vanilla JS를 이용하여 Single Page Application 구현하기 (1)'
+title = 'Vanilla JS를 이용하여 Single Page Application 구현하기'
 date = 2025-02-13T16:42:12+09:00
 category = 'Web & App Series'
 draft = false
@@ -353,7 +353,5 @@ window.addEventListener("popstate", () => {
 ![최종 결과물!](img-02.gif)
 
 *최종 결과물!*
-
-글이 길어졌네요. 중첩 라우팅 nested routes 구현은 다음 게시글에서 진행하도록 하겠습니다.
 
 감사합니다!
