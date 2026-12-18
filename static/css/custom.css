@@ -39,3 +39,40 @@ main p:has(> img) + p:has(> em:only-child) {
   font-size: 0.9em;
   color: #666;
 }
+
+/* 글 목록: 한 줄에 제목(왼쪽) + 날짜(오른쪽 끝) */
+ul:has(> .post-item) {
+  list-style: none;
+  padding-left: 0;
+}
+.post-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1em;
+  margin: 0.4em 0;
+}
+.post-item a,
+.post-item a:visited {          /* 방문한 글도 보라색으로 바뀌지 않게 */
+  color: #222;
+  word-break: keep-all;         /* 한글 단어 중간에서 줄바꿈하지 않음 */
+  text-decoration: none;
+}
+.post-item a:hover {
+  text-decoration: underline;
+}
+.post-item .date {
+  flex-shrink: 0;               /* 제목이 길어도 날짜는 줄어들지 않음 */
+  color: #aaa;
+  font-size: 0.9em;
+  font-variant-numeric: tabular-nums;   /* 숫자 폭을 맞춰 세로 정렬 */
+}
+
+/* 상단 메뉴: 간격을 CSS로 직접 지정
+   (inline-block 사이 공백에 의존하면 --minify 배포판에서 버튼이 붙어버림) */
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
