@@ -6,6 +6,8 @@
 
 - 글 목록은 RSS에서 가져온다 (공개 글만, 비공개로 바꾸기 전에 실행해야 함).
 - 이미지는 글 폴더에 img-01.png 처럼 저장하고 본문 링크를 바꾼다.
+- 폴더 이름은 YYMMDD-<제목>, 주소는 front matter의 slug 를 쓴다.
+  제목으로 만든 slug 는 한글이므로, 가져온 뒤 폴더 이름과 slug 를 짧은 영어로 바꿔 준다.
 - 가져온 글은 draft = true 로 저장된다. 확인 후 false 로 바꾸면 공개된다.
 - 필요한 패키지: pip install requests beautifulsoup4 markdownify
 """
@@ -122,10 +124,11 @@ def main():
     session = requests.Session()
 
     for post in fetch_posts(base):
+        # 폴더 이름: YYMMDD-slug (예: 250503-wireshark-packet-analysis)
         slug = slugify(post["title"])
-        post_dir = CONTENT_DIR / slug
+        post_dir = CONTENT_DIR / f"{post['date']:%y%m%d}-{slug}"
         if post_dir.exists() and not args.force:
-            print(f"skip (exists): {slug}")
+            print(f"skip (exists): {post_dir.name}")
             continue
         post_dir.mkdir(parents=True, exist_ok=True)
 
@@ -145,13 +148,14 @@ def main():
         front = (
             "+++\n"
             f"title = '{title}'\n"
+            f"slug = '{slug}'\n"
             f"date = {date}\n"
             f"category = '{category}'\n"
             "draft = true\n"
             "+++\n\n"
         )
         (post_dir / "index.md").write_text(front + md, encoding="utf-8")
-        print(f"ok: {slug}  (images: {n_img})  <- {post['url']}")
+        print(f"ok: {post_dir.name}  (images: {n_img})  <- {post['url']}")
         time.sleep(1)
 
 

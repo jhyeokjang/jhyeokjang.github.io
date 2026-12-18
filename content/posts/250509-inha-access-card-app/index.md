@@ -1,5 +1,6 @@
 +++
-title = '인하대학교 출입카드 개발 회고'
+title = '인하대 전교인이 매일 쓰는 출입카드 앱을 만들며 겪은 일'
+slug = 'inha-access-card-app'
 date = 2025-05-09T00:32:25+09:00
 category = 'Web & App Series'
 draft = false

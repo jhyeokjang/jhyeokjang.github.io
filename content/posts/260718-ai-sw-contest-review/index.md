@@ -1,5 +1,6 @@
 +++
 title = '2026 AI·SW중심대학 디지털 경진대회 AI부문 참여 후기'
+slug = 'ai-sw-contest-review'
 date = 2026-07-18T01:47:14+09:00
 category = 'Me'
 draft = false

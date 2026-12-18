@@ -1,5 +1,6 @@
 +++
 title = 'WireShark로 네트워크 패킷 분석하기'
+slug = 'wireshark-packet-analysis'
 date = 2025-05-03T01:20:28+09:00
 category = 'CS Series'
 draft = false

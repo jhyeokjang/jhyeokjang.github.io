@@ -1,5 +1,6 @@
 +++
 title = 'Vanilla JS를 이용하여 Single Page Application 구현하기'
+slug = 'vanilla-js-spa-1'
 date = 2025-02-13T16:42:12+09:00
 category = 'Web & App Series'
 draft = false

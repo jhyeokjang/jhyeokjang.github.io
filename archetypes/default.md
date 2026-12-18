@@ -1,5 +1,6 @@
 +++
-title = '{{ replace .File.ContentBaseName "-" " " | title }}'
+title = ''
+slug = '{{ substr .File.ContentBaseName 7 }}'
 date = {{ .Date }}
 category = ''
 draft = true
