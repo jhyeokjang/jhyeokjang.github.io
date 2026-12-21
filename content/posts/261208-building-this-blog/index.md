@@ -1,5 +1,5 @@
 +++
-title = '블로그 만들기'
+title = '나만의 블로그 만들기'
 slug = 'building-this-blog'
 date = 2026-12-08T16:02:08+09:00
 category = ''
